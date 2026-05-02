@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планування поїздки · Літо 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EC;
+    --warm-white: #FDFAF6;
+    --ink: #1C1A17;
+    --ink-mid: #4A4540;
+    --ink-light: #8A8278;
+    --terracotta: #C0533A;
+    --terra-light: #F2E0D9;
+    --terra-mid: #E8BBAA;
+    --olive: #6B7A4A;
+    --olive-light: #E8EDD8;
+    --azure: #2E6EA6;
+    --azure-light: #D9E9F5;
+    --amber: #B07D2A;
+    --amber-light: #F5E8CA;
+    --border: rgba(28,26,23,0.12);
+    --border-strong: rgba(28,26,23,0.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: rgba(192,83,58,0.15);
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(46,110,166,0.12);
+  }
+  .header-inner { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--terra-mid);
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--warm-white);
+    margin-bottom: 18px;
+  }
+  .header-title em { color: var(--terra-mid); font-style: italic; }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(247,243,236,0.65);
+    padding: 5px 12px;
+    border: 0.5px solid rgba(247,243,236,0.2);
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── LAYOUT ── */
+  .content { max-width: 860px; margin: 0 auto; padding: 48px 48px 80px; }
+
+  /* ── SECTION HEADER ── */
+  .section-block { margin-bottom: 48px; }
+  .section-eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── DESTINATION CARDS ── */
+  .dest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .dest-card {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .dest-card.winner {
+    border-color: var(--olive);
+    border-width: 2px;
+    background: #FAFDF5;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .badge-green { background: var(--olive-light); color: var(--olive); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); }
+  .dest-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .dest-sub { font-size: 11px; color: var(--ink-light); margin-bottom: 14px; letter-spacing: 0.02em; }
+  .city-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .city-pill {
+    font-size: 9px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .pill-lis { background: var(--azure-light); color: var(--azure); }
+  .pill-ktw { background: #EDE9FA; color: #4A3FA8; }
+  .city-text { font-size: 12.5px; color: var(--ink-mid); line-height: 1.5; }
+  .dot-green { color: var(--olive); margin-right: 3px; }
+  .dot-amber { color: var(--amber); margin-right: 3px; }
+  .dot-red { color: var(--terracotta); margin-right: 3px; }
+
+  /* ── SUMMARY METRICS ── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .metric-card {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .metric-label { font-size: 11px; color: var(--ink-light); line-height: 1.4; }
+
+  /* ── TOP 2 PICKS ── */
+  .picks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+  .pick-card {
+    border-radius: 12px;
+    padding: 18px;
+    border: 0.5px solid var(--border);
+    background: var(--warm-white);
+  }
+  .pick-card.pick-1 { border-color: var(--olive); border-width: 2px; }
+  .pick-card.pick-2 { border-color: #6B5BCC; border-width: 2px; }
+  .pick-num { font-size: 10px; font-weight: 500; color: var(--ink-light); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .pick-dest {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .pick-line { font-size: 12.5px; color: var(--ink-mid); margin-bottom: 5px; line-height: 1.4; }
+  .pick-note { font-size: 11.5px; color: var(--ink-light); margin-top: 8px; line-height: 1.5; }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 44px 0;
+    position: relative;
+  }
+  .section-divider::after {
+    content: '✦';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--cream);
+    padding: 0 12px;
+    color: var(--ink-light);
+    font-size: 10px;
+  }
+
+  /* ── PUGLIA SECTION ── */
+  .puglia-hero {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .puglia-hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(192,83,58,0.18);
+  }
+  .puglia-hero-inner { position: relative; z-index: 1; }
+  .puglia-hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--warm-white);
+    margin-bottom: 10px;
+  }
+  .puglia-hero-title em { color: var(--terra-mid); font-style: italic; }
+  .puglia-hero-body { font-size: 13px; color: rgba(253,250,246,0.7); line-height: 1.65; max-width: 600px; }
+
+  /* ── ZONE CARDS ── */
+  .zone-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .zone-card {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .zone-accent { height: 4px; }
+  .zone-inner { padding: 14px 16px; }
+  .zone-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .zone-loc { font-size: 10.5px; color: var(--ink-light); margin-bottom: 9px; letter-spacing: 0.02em; }
+  .zone-body { font-size: 12px; color: var(--ink-mid); line-height: 1.55; margin-bottom: 10px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 9.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── AIRPORT CARDS ── */
+  .airport-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .ap-card {
+    background: var(--cream);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .ap-code {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .ap-name { font-size: 11px; color: var(--ink-light); margin-bottom: 8px; }
+  .ap-desc { font-size: 12px; color: var(--ink-mid); line-height: 1.5; }
+
+  /* ── FLIGHT CARDS ── */
+  .flight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+  .flight-card {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    border-left-width: 3px;
+    border-left-style: solid;
+  }
+  .flight-card.ok { border-left-color: var(--olive); }
+  .flight-card.warn { border-left-color: var(--amber); }
+  .flight-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .flight-dest-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .flight-row { font-size: 12px; color: var(--ink-mid); margin-bottom: 5px; line-height: 1.4; }
+  .flight-row b { font-weight: 500; color: var(--ink); }
+  .flight-note { font-size: 11px; color: var(--ink-light); margin-top: 7px; line-height: 1.4; }
+
+  /* ── VERDICT ── */
+  .verdict {
+    background: var(--amber-light);
+    border: 0.5px solid #D4A040;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .verdict-title { font-size: 13px; font-weight: 500; color: #6B4A10; margin-bottom: 7px; }
+  .verdict-body { font-size: 12.5px; color: #7A5A1A; line-height: 1.65; }
+
+  .tip-box {
+    background: var(--warm-white);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .tip-title { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .tip-body { font-size: 12px; color: var(--ink-mid); line-height: 1.65; }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    background: var(--ink);
+    color: rgba(247,243,236,0.5);
+    text-align: center;
+    padding: 24px 48px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 640px) {
+    .page-header { padding: 36px 24px 32px; }
+    .header-title { font-size: 32px; }
+    .content { padding: 28px 24px 60px; }
+    .dest-grid, .picks-grid, .metrics-row, .zone-grid, .airport-grid, .flight-grid { grid-template-columns: 1fr; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-inner">
+    <div class="header-eyebrow">Планування подорожі · Порівняння рейсів</div>
+    <h1 class="header-title">Куди летимо<br><em>цього літа?</em></h1>
+    <div class="header-meta">
+      <span class="meta-pill">27–28 червня → 2–3 липня 2026</span>
+      <span class="meta-pill">Вильот: Лісабон + Катовіце</span>
+      <span class="meta-pill">Бюджет: до €250 на людину RT</span>
+    </div>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ═══════════════════════════════════ PART 1 ═══ -->
+  <section class="section-block">
+    <div class="section-eyebrow">Частина 1 · Загальне порівняння</div>
+    <h2 class="section-title">Всі напрямки під мікроскопом</h2>
+
+    <div class="dest-grid">
+
+      <div class="dest-card winner">
+        <span class="badge badge-green">⭐ найкращий спільний варіант</span>
+        <div class="dest-name">Майорка (Палма)</div>
+        <div class="dest-sub">PMI · ~2 год польоту з обох міст</div>
+        <div class="city-row">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="city-text"><span class="dot-green">●</span>Прямі рейси Vueling, TAP, easyJet · 10+ рейсів/тиждень · ~€80–130 RT</span>
+        </div>
+        <div class="city-row">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="city-text"><span class="dot-green">●</span>Ryanair + Wizz Air, є прямі опції · можливо 1 пересадка · ~€90–160 RT</span>
+        </div>
+      </div>
+
+      <div class="dest-card winner">
+        <span class="badge badge-green">⭐ найкращий варіант</span>
+        <div class="dest-name">Сицилія (Катанія)</div>
+        <div class="dest-sub">CTA · сильний вибір для Катовіце</div>
+        <div class="city-row">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="city-text"><span class="dot-amber">●</span>Зазвичай 1 пересадка (Рим / Мадрид) · ~€100–190 RT · вписується в бюджет</span>
+        </div>
+        <div class="city-row">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="city-text"><span class="dot-green">●</span>Прямий Ryanair + Wizz Air · найбільше рейсів · ~€60–130 RT</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <span class="badge badge-amber">для порівняння</span>
+        <div class="dest-name">Греція (Афіни / Кріт)</div>
+        <div class="dest-sub">ATH / HER · материк або острів</div>
+        <div class="city-row">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="city-text"><span class="dot-amber">●</span>Здебільшого з пересадкою · ~€150–220 RT · на межі бюджету</span>
+        </div>
+        <div class="city-row">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="city-text"><span class="dot-green">●</span>Прямий до Афін (Ryanair, Wizz), Кріт (Corendon, сезон), Корфу (Wizz) · ~€90–160 RT</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <span class="badge badge-amber">для порівняння</span>
+        <div class="dest-name">Пулья (Барі / Бриндізі)</div>
+        <div class="dest-sub">BRI / BDS · детально в частині 2</div>
+        <div class="city-row">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="city-text"><span class="dot-amber">●</span>Без прямих · 1 пересадка (Рим/Барселона) · ~€200–230 RT · на межі €250</span>
+        </div>
+        <div class="city-row">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="city-text"><span class="dot-green">●</span>Прямий Ryanair (BRI) і Wizz Air (BDS) · ~€70–130 RT · відмінно</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <span class="badge badge-amber">для порівняння</span>
+        <div class="dest-name">Менорка (Маон)</div>
+        <div class="dest-sub">MAH · менший острів, менше рейсів</div>
+        <div class="city-row">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="city-text"><span class="dot-amber">●</span>Обмежені прямі · зазвичай через Палму або Мадрид</span>
+        </div>
+        <div class="city-row">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="city-text"><span class="dot-red">●</span>Немає прямих · 2 пересадки · не рекомендовано</span>
+        </div>
+      </div>
+
+      <div class="dest-card">
+        <span class="badge badge-amber">для порівняння</span>
+        <div class="dest-name">Сардинія (Кальярі / Альгеро)</div>
+        <div class="dest-sub">CAG / AHO</div>
+        <div class="city-row">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="city-text"><span class="dot-red">●</span>Немає прямих · через Рим / Барселону · ~€150–200+ RT</span>
+        </div>
+        <div class="city-row">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="city-text"><span class="dot-green">●</span>Прямий до Альгеро (Ryanair) · ~€80–140 RT</span>
+        </div>
+      </div>
+
+    </div><!-- /dest-grid -->
+
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-value" style="color: var(--olive);">LIS → PMI</div>
+        <div class="metric-label">Найпростіший маршрут для Лісабона</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value" style="color: #4A3FA8;">KTW → IT</div>
+        <div class="metric-label">Найбільший вибір прямих для Катовіце</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">€80–160</div>
+        <div class="metric-label">Реалістичний RT для обох груп на Майорку</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">13+</div>
+        <div class="metric-label">Прямих IT-напрямків з KTW (Ryanair + Wizz)</div>
+      </div>
+    </div>
+
+    <div class="picks-grid">
+      <div class="pick-card pick-1">
+        <div class="pick-num">#1 · ідеальний спільний варіант</div>
+        <div class="pick-dest">Майорка (Палма)</div>
+        <p class="pick-line"><strong style="font-weight:500;">LIS:</strong> повно прямих, Vueling/TAP, ~€80–130</p>
+        <p class="pick-line"><strong style="font-weight:500;">KTW:</strong> Ryanair + Wizz, прямий або 1 стоп, ~€90–160</p>
+        <p class="pick-note">Обидві групи вписуються в €250. Острів з пляжами і хорошою інфраструктурою, не переповнений у червні.</p>
+      </div>
+      <div class="pick-card pick-2">
+        <div class="pick-num">#2 · найкраще для Катовіце</div>
+        <div class="pick-dest">Сицилія (Катанія)</div>
+        <p class="pick-line"><strong style="font-weight:500;">KTW:</strong> прямий Ryanair / Wizz Air, найдешевше з Польщі</p>
+        <p class="pick-line"><strong style="font-weight:500;">LIS:</strong> 1 пересадка (Рим / Мадрид), ~€100–190, у бюджеті</p>
+        <p class="pick-note">Чудовий вибір якщо пріоритет — прямий рейс для польської групи. Також новий маршрут Ryanair KTW–Трапані (зах. Сицилія) з 2026.</p>
+      </div>
+    </div>
+
+  </section><!-- /part 1 -->
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════════ PART 2 ═══ -->
+  <section class="section-block">
+    <div class="section-eyebrow">Частина 2 · Детальний огляд</div>
+    <h2 class="section-title">Пулья — глибше занурення</h2>
+
+    <div class="puglia-hero">
+      <div class="puglia-hero-inner">
+        <div class="puglia-hero-title">«Каблук чобота» <em>Італії</em> · 800 км узбережжя двох морів</div>
+        <p class="puglia-hero-body">Адріатика на сході, Іонічне море на заході. Три різних характери узбережжя — скелі Гаргано на півночі, іконічний Поліньяно в центрі, білосніжні піщані пляжі Саленто на півдні. Менш туристична за Амальфі чи Чинкве-Терре, але не менш красива. Кінець червня — найкращий час: море прогріте, клуби відкриті, але серпневих натовпів ще немає.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:17px; font-weight:500; color:var(--ink); margin-bottom:14px;">Три зони регіону</h3>
+    <div class="zone-grid">
+      <div class="zone-card">
+        <div class="zone-accent" style="background: var(--olive);"></div>
+        <div class="zone-inner">
+          <div class="zone-name">Гаргано</div>
+          <div class="zone-loc">Північ · В'єсте, Пескічі</div>
+          <p class="zone-body">Скелі, соснові ліси, бухти з бірюзовою водою. Дикіша природа, менше туристів. ~2 год від Барі.</p>
+          <div class="tag-row">
+            <span class="tag" style="background:var(--olive-light); color:var(--olive);">скелі</span>
+            <span class="tag" style="background:var(--olive-light); color:var(--olive);">бухти</span>
+            <span class="tag" style="background:var(--azure-light); color:var(--azure);">Tremiti острови</span>
+          </div>
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-accent" style="background: #6B5BCC;"></div>
+        <div class="zone-inner">
+          <div class="zone-name">Центральна Пулья</div>
+          <div class="zone-loc">Барі, Поліньяно, Монополі, Острупі</div>
+          <p class="zone-body">Іконічний Поліньяно-а-Маре на скелях, труллі Альберобелло. Скелясті бухти зі скляною водою. Найзручніша база.</p>
+          <div class="tag-row">
+            <span class="tag" style="background:#EDE9FA; color:#4A3FA8;">Поліньяно</span>
+            <span class="tag" style="background:#EDE9FA; color:#4A3FA8;">труллі</span>
+            <span class="tag" style="background:#EDE9FA; color:#4A3FA8;">кліфи</span>
+          </div>
+        </div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-accent" style="background: var(--terracotta);"></div>
+        <div class="zone-inner">
+          <div class="zone-name">Саленто</div>
+          <div class="zone-loc">Південь · Лечче, Галліполі, Отранто</div>
+          <p class="zone-body">«Мальдіви Пульї» — широкі піщані пляжі, бірюзова вода, 2 моря. Найпляжніша зона для пляжного відпочинку.</p>
+          <div class="tag-row">
+            <span class="tag" style="background:var(--terra-light); color:var(--terracotta);">пісок</span>
+            <span class="tag" style="background:var(--terra-light); color:var(--terracotta);">Gallipoli</span>
+            <span class="tag" style="background:var(--terra-light); color:var(--terracotta);">Porto Cesareo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:17px; font-weight:500; color:var(--ink); margin-bottom:14px;">Два аеропорти Пульї</h3>
+    <div class="airport-grid">
+      <div class="ap-card">
+        <div class="ap-code">BRI · Барі</div>
+        <div class="ap-name">Міжнародний аеропорт Каро Войтила</div>
+        <p class="ap-desc">Найкраще для центральної Пульї: Поліньяно, Монополі, Альберобелло, Острупі, Матера (сусідня Базиліката). Рейси: Ryanair (KTW), ITA Airways, Wizz Air.</p>
+      </div>
+      <div class="ap-card">
+        <div class="ap-code">BDS · Бриндізі</div>
+        <div class="ap-name">Аеропорт Папола-Казале</div>
+        <p class="ap-desc">Найкраще для Саленто: Лечче (40 хв), Галліполі, Отранто, Остуні. Менший і спокійніший аеропорт. Рейси: Wizz Air (KTW, сезонний).</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif; font-size:17px; font-weight:500; color:var(--ink); margin-bottom:14px;">Рейси · 27 черв — 2–3 лип 2026</h3>
+    <div class="flight-grid">
+      <div class="flight-card ok">
+        <div class="flight-head">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="flight-dest-name">→ Барі (BRI)</span>
+        </div>
+        <p class="flight-row"><b>Авіакомпанія:</b> Ryanair</p>
+        <p class="flight-row"><b>Тип:</b> прямий рейс ✓</p>
+        <p class="flight-row"><b>Орієнтовна ціна RT:</b> ~€70–130</p>
+        <p class="flight-note">Легко вписується в €250. Один з найвигідніших маршрутів з Польщі до Італії.</p>
+      </div>
+      <div class="flight-card ok">
+        <div class="flight-head">
+          <span class="city-pill pill-ktw">KTW</span>
+          <span class="flight-dest-name">→ Бриндізі (BDS)</span>
+        </div>
+        <p class="flight-row"><b>Авіакомпанія:</b> Wizz Air</p>
+        <p class="flight-row"><b>Тип:</b> прямий, сезонний ✓</p>
+        <p class="flight-row"><b>Орієнтовна ціна RT:</b> ~€70–140</p>
+        <p class="flight-note">Краще для Саленто. Перевірити наявність на конкретні дати — сезонний маршрут.</p>
+      </div>
+      <div class="flight-card warn">
+        <div class="flight-head">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="flight-dest-name">→ Барі (BRI)</span>
+        </div>
+        <p class="flight-row"><b>Прямих немає</b> (підтверджено Skyscanner, Kayak)</p>
+        <p class="flight-row"><b>Варіанти:</b> 1 пересадка (Рим, Барселона, Мілан)</p>
+        <p class="flight-row"><b>Ціна RT (червень):</b> Vueling ~€200–230</p>
+        <p class="flight-note">На межі бюджету €250. Vueling через Рим — найреальніший варіант, але квитки на піковий сезон зростають. Бронювати зараз.</p>
+      </div>
+      <div class="flight-card warn">
+        <div class="flight-head">
+          <span class="city-pill pill-lis">LIS</span>
+          <span class="flight-dest-name">→ Бриндізі (BDS)</span>
+        </div>
+        <p class="flight-row"><b>Прямих немає</b></p>
+        <p class="flight-row"><b>Варіанти:</b> 2 пересадки або BRI + трансфер</p>
+        <p class="flight-row"><b>Ціна RT:</b> ~€230–320+</p>
+        <p class="flight-note">Виходить за €250. Логічніше летіти в BRI і орендувати авто до Саленто (~2 год їзди).</p>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <div class="verdict-title">Підсумок щодо Пульї</div>
+      <p class="verdict-body">Пулья — фантастичний напрямок і чудово підходить для польської групи: прямі рейси, дешево, великий вибір аеропортів і зон. Але для лісабонської групи це найважчий варіант з усіх розглянутих — прямих рейсів немає, ціна впирається в ліміт €250. Якщо Пулья принципово цікавить, треба бронювати зараз і шукати Vueling через Рим. Ще один сценарій: лісабонська група летить до Риму (прямий, дешевий), ночує там ніч і рухається далі потягом або рейсом — але це ускладнює загальну логістику зустрічі.</p>
+    </div>
+
+    <div class="tip-box">
+      <div class="tip-title">Порада: найкраща база для короткої поїздки (5–6 ночей)</div>
+      <p class="tip-body"><strong style="font-weight:500;">Монополі або Острупі</strong> — ідеально для центральної Пульї: звідти легко добратись до Поліньяно-а-Маре, Альберобелло, Матери і узбережжя. <strong style="font-weight:500;">Лечче або Остуні</strong> — ідеально для Саленто: 30–40 хвилин до Галліполі, Отранто, Porto Cesareo. Кінець червня — хороший момент: море вже добре прогріте, більшість пляжних клубів відкрита, серпневих натовпів ще немає.</p>
+    </div>
+
+  </section><!-- /part 2 -->
+
+</main>
+
+<footer class="page-footer">
+  Дані актуальні на травень 2026 · Ціни орієнтовні, перевіряйте на Google Flights / Skyscanner · Маршрути Ryanair + Wizz Air з KTW, Vueling / TAP з LIS
+</footer>
+
+</body>
+</html>
